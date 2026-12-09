@@ -83,7 +83,11 @@ nodeB.appendChild(buttonTemplate.content.cloneNode(true));
 
 ```html
 <script type="module">
-const ai = document.querySelector('msc-built-in-ai-decisions');
+await customElements.whenDefined('msc-built-in-ai-decisions');
+
+const builtInAiDecisions = document.querySelector('msc-built-in-ai-decisions');
+const builtInAiDecisionsClass = customElements.get('msc-built-in-ai-decisions');
+const { supportedEvents } = builtInAiDecisionsClass;
 const schema = {
   expectedInputs: [{ type: "text", languages: ["en"] }],
   questions: [
@@ -118,15 +122,20 @@ const schema = {
 };
 const query = "dog-friendly hotel downtown that won't break the bank";
 
-if (['unavailable', 'unsupported'].includes(ai.status)) {
-  console.log('Current browser doesn\'t support Built-in AI Decisions API.');
-} else {
-  try {
-    await ai.create(schema);
-    const result = await ai.decide(query);
-  } catch(err) {
-    console.log(err);
-  }
+// wait until ready
+await builtInAiDecisions.ready;
+
+if (builtInAiDecisions.status === 'available') {
+  performance.mark('decisions-started');
+
+  await builtInAiDecisions.create(schema);
+  const result = await builtInAiDecisions.decide(query);
+
+  performance.mark('decisions-ended');
+  const measure = performance.measure('decisions-duration', 'decisions-started', 'decisions-ended');
+  console.log('measure', measure.duration);
+
+  console.log(result);
 }
 </script>
 ```
