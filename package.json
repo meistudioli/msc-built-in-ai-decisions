@@ -1,0 +1,23 @@
+{
+  "name": "msc-built-in-ai-decisions",
+  "version": "1.0.0",
+  "description": "<msc-built-in-ai-decisions /> is a web component based on Chrome Built-in AI Decisions API. Web developers could use <msc-built-in-ai-decisions /> to connect with local LLM and provide vivid features. <msc-built-in-ai-decisions /> is a non-UI component. But it will provide current status in data-status. That means web developers have maximum creation to build UI throuth this information.",
+  "keywords": [
+    "web"
+  ],
+  "homepage": "https://github.com/meistudioli/msc-built-in-ai-decisions#readme",
+  "bugs": {
+    "url": "https://github.com/meistudioli/uni-category-manager/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meistudioli/msc-built-in-ai-decisions.git"
+  },
+  "license": "MIT",
+  "author": "Paul Li",
+  "type": "commonjs",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
