@@ -243,7 +243,7 @@ export class MscBuiltInAiDecisions extends HTMLElement {
     }
   }
 
-  async decide(query = '') {
+  async decide(query = '', option = {}) {
     if (['unavailable', 'unsupported'].includes(this.status)) {
       throw new Error(`The current browser does not support the Built-in AI Decisions API.`);
     }
@@ -252,7 +252,7 @@ export class MscBuiltInAiDecisions extends HTMLElement {
       throw new Error(`Please call create() to setup schema.`);
     }
 
-    return this.#data.model.decide(query);
+    return this.#data.model.decide(query, option);
   }
 }
 
