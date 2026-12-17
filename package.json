@@ -1,6 +1,6 @@
 {
   "name": "msc-built-in-ai-decisions",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "<msc-built-in-ai-decisions /> is a web component based on Chrome Built-in AI Decisions API. Web developers could use <msc-built-in-ai-decisions /> to connect with local LLM and provide vivid features. <msc-built-in-ai-decisions /> is a non-UI component. But it will provide current status in data-status. That means web developers have maximum creation to build UI throuth this information.",
   "keywords": [
     "web"

@@ -118,6 +118,7 @@ export class MscBuiltInAiDecisions extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.#resolveReady?.(undefined);
     this.#data.controller.abort?.();
     this.destroy();
   }
